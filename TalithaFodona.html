@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TalithaFodona</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:#020617;
+
+    color:#f4f6ff;
+
+    overflow-x:hidden;
+
+    font-family:'Inter',sans-serif;
+
+    position:relative;
+
+}
+
+/* =========================
+BACKGROUND
+========================= */
+
+.bg{
+
+    position:fixed;
+    inset:0;
+
+    z-index:-20;
+
+    background:
+
+    radial-gradient(circle at top,
+    rgba(50,110,255,.22),
+    transparent 30%),
+
+    radial-gradient(circle at bottom,
+    rgba(20,40,120,.18),
+    transparent 40%),
+
+    linear-gradient(
+    to bottom,
+    #020617,
+    #020814,
+    #01040d,
+    #020617
+    );
+
+}
+
+/* STARS */
+
+.stars{
+
+    position:fixed;
+    inset:0;
+
+    z-index:-18;
+
+    overflow:hidden;
+
+}
+
+.star{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:white;
+
+    opacity:.7;
+
+    animation:twinkle infinite ease-in-out;
+
+}
+
+@keyframes twinkle{
+
+    0%{
+        opacity:.15;
+        transform:scale(.6);
+    }
+
+    50%{
+        opacity:.9;
+        transform:scale(1);
+    }
+
+    100%{
+        opacity:.15;
+        transform:scale(.6);
+    }
+
+}
+
+/* SHOOTING STARS */
+
+.shooting{
+
+    position:fixed;
+    inset:0;
+
+    z-index:-17;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+.shoot{
+
+    position:absolute;
+
+    width:180px;
+    height:1px;
+
+    background:
+    linear-gradient(to right,
+    rgba(255,255,255,0),
+    rgba(255,255,255,.9),
+    rgba(255,255,255,0));
+
+    transform:rotate(-35deg);
+
+    opacity:.4;
+
+    animation:shoot 6s linear infinite;
+
+}
+
+@keyframes shoot{
+
+    from{
+        transform:
+        translateX(-200px)
+        translateY(-200px)
+        rotate(-35deg);
+    }
+
+    to{
+        transform:
+        translateX(1800px)
+        translateY(1200px)
+        rotate(-35deg);
+    }
+
+}
+
+/* RAIN */
+
+.rain{
+
+    position:fixed;
+    inset:0;
+
+    z-index:-16;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+.drop{
+
+    position:absolute;
+
+    width:1px;
+
+    background:
+    linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(170,210,255,.3),
+    rgba(255,255,255,0)
+    );
+
+    animation:rain linear infinite;
+
+}
+
+@keyframes rain{
+
+    from{
+        transform:translateY(-120vh);
+    }
+
+    to{
+        transform:translateY(120vh);
+    }
+
+}
+
+/* FOG */
+
+.fog{
+
+    position:fixed;
+    inset:0;
+
+    z-index:-15;
+
+    background:
+
+    radial-gradient(circle at 20% 20%,
+    rgba(255,255,255,.03),
+    transparent 20%),
+
+    radial-gradient(circle at 80% 70%,
+    rgba(255,255,255,.02),
+    transparent 25%);
+
+    filter:blur(80px);
+
+    animation:fogMove 14s ease-in-out infinite;
+
+}
+
+@keyframes fogMove{
+
+    0%{
+        transform:translateX(0px);
+    }
+
+    50%{
+        transform:translateX(30px);
+    }
+
+    100%{
+        transform:translateX(0px);
+    }
+
+}
+
+/* GRAIN */
+
+.noise{
+
+    position:fixed;
+    inset:0;
+
+    z-index:-14;
+
+    opacity:.03;
+
+    background-image:
+    url('https://grainy-gradients.vercel.app/noise.svg');
+
+}
+
+/* =========================
+HERO
+========================= */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:50px;
+
+    position:relative;
+
+}
+
+.hero-box{
+
+    width:min(1200px,92%);
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:110px 90px;
+
+    border-radius:45px;
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(8,15,35,.92),
+    rgba(3,6,16,.96)
+    );
+
+    border:1px solid rgba(255,255,255,.06);
+
+    backdrop-filter:blur(30px);
+
+    box-shadow:
+
+    0 0 120px rgba(40,120,255,.12),
+
+    inset 0 0 50px rgba(255,255,255,.02);
+
+}
+
+/* INNER GLOW */
+
+.hero-glow{
+
+    position:absolute;
+
+    width:700px;
+    height:700px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(90,140,255,.15),
+    transparent 70%);
+
+    top:-300px;
+    right:-220px;
+
+    filter:blur(20px);
+
+    animation:floatGlow 9s ease-in-out infinite;
+
+}
+
+@keyframes floatGlow{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(25px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+.small{
+
+    position:relative;
+
+    z-index:2;
+
+    text-transform:uppercase;
+
+    letter-spacing:.55em;
+
+    color:#90a4dd;
+
+    font-size:.68rem;
+
+    margin-bottom:40px;
+
+}
+
+.hero h1{
+
+    position:relative;
+
+    z-index:2;
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(4.5rem,10vw,9rem);
+
+    font-weight:300;
+
+    line-height:.84;
+
+    color:#f8fbff;
+
+    text-shadow:
+    0 0 25px rgba(255,255,255,.08);
+
+}
+
+.hero p{
+
+    position:relative;
+
+    z-index:2;
+
+    margin-top:45px;
+
+    max-width:760px;
+
+    line-height:2.1;
+
+    color:#bfc9e8;
+
+    font-size:1.02rem;
+
+}
+
+/* SCROLL */
+
+.scroll{
+
+    margin-top:70px;
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    opacity:.7;
+
+}
+
+.scroll-line{
+
+    width:80px;
+    height:1px;
+
+    background:
+    linear-gradient(to right,
+    rgba(255,255,255,0),
+    rgba(255,255,255,.7));
+
+}
+
+.scroll span{
+
+    text-transform:uppercase;
+
+    letter-spacing:.3em;
+
+    font-size:.75rem;
+
+    color:#aab7dc;
+
+}
+
+/* =========================
+SECTIONS
+========================= */
+
+.section{
+
+    width:min(1250px,92%);
+
+    margin:auto;
+
+    padding:120px 0;
+
+}
+
+.glass{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:80px;
+
+    border-radius:45px;
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.03),
+    rgba(10,14,28,.78)
+    );
+
+    border:1px solid rgba(255,255,255,.05);
+
+    backdrop-filter:blur(24px);
+
+    box-shadow:
+    0 0 80px rgba(40,120,255,.08);
+
+}
+
+.glass::before{
+
+    content:'';
+
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top right,
+    rgba(100,140,255,.08),
+    transparent 35%);
+
+}
+
+.title{
+
+    position:relative;
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(3rem,6vw,6rem);
+
+    font-weight:300;
+
+    line-height:.92;
+
+    margin-bottom:50px;
+
+}
+
+.text{
+
+    position:relative;
+
+    max-width:920px;
+
+}
+
+.text p{
+
+    color:#c4cde8;
+
+    line-height:2.15;
+
+    margin-bottom:28px;
+
+    font-size:1.05rem;
+
+}
+
+.big{
+
+    color:#f8fbff !important;
+
+    font-size:clamp(1.7rem,3vw,3rem) !important;
+
+    font-family:'Cormorant Garamond',serif;
+
+    line-height:1.4 !important;
+
+}
+
+/* =========================
+HORROR
+========================= */
+
+.horror{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:70px;
+
+    align-items:center;
+
+}
+
+.horror-image{
+
+    position:relative;
+
+    overflow:hidden;
+
+    height:720px;
+
+    border-radius:42px;
+
+    border:1px solid rgba(255,255,255,.05);
+
+}
+
+.horror-image img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    filter:
+    brightness(.35)
+    contrast(1.1);
+
+    transition:5s;
+
+}
+
+.horror-image:hover img{
+    transform:scale(1.05);
+}
+
+.overlay{
+
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(to top,
+    rgba(0,0,0,.97),
+    rgba(0,0,0,.1));
+
+}
+
+.quote{
+
+    position:absolute;
+
+    left:50px;
+    right:50px;
+    bottom:50px;
+
+}
+
+.quote p{
+
+    font-size:1.7rem;
+
+    line-height:1.55;
+
+    font-family:'Cormorant Garamond',serif;
+
+}
+
+/* =========================
+FLIPS
+========================= */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:35px;
+
+}
+
+.flip-card{
+
+    height:340px;
+
+    perspective:1800px;
+
+}
+
+.flip-inner{
+
+    position:relative;
+
+    width:100%;
+    height:100%;
+
+    transform-style:preserve-3d;
+
+    transition:1.1s cubic-bezier(.2,.8,.2,1);
+
+}
+
+.flip-card:hover .flip-inner{
+    transform:rotateY(180deg);
+}
+
+.flip-front,
+.flip-back{
+
+    position:absolute;
+    inset:0;
+
+    overflow:hidden;
+
+    border-radius:38px;
+
+    backface-visibility:hidden;
+
+}
+
+/* FRONT */
+
+.flip-front{
+
+    background:#081020;
+
+    border:1px solid rgba(255,255,255,.05);
+
+}
+
+.flip-front img{
+
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    opacity:.6;
+
+    transition:1s;
+
+}
+
+.flip-card:hover .flip-front img{
+    transform:scale(1.05);
+}
+
+.flip-front::after{
+
+    content:'';
+
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(to top,
+    rgba(0,0,0,.96),
+    rgba(0,0,0,.1));
+
+}
+
+/* SHINE */
+
+.shine{
+
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255,255,255,.15) 50%,
+    transparent 70%
+    );
+
+    transform:translateX(-130%);
+
+    transition:1s;
+
+}
+
+.flip-card:hover .shine{
+    transform:translateX(130%);
+}
+
+.front-content{
+
+    position:relative;
+
+    z-index:2;
+
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    padding:35px;
+
+}
+
+.front-content span{
+
+    text-transform:uppercase;
+
+    letter-spacing:.35em;
+
+    font-size:.65rem;
+
+    color:#a9b7df;
+
+}
+
+.front-content h3{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:3rem;
+
+    font-weight:300;
+
+}
+
+/* BACK */
+
+.flip-back{
+
+    transform:rotateY(180deg);
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(8,18,40,.95),
+    rgba(0,0,0,.98)
+    );
+
+    border:1px solid rgba(120,160,255,.1);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:40px;
+
+}
+
+.flip-back p{
+
+    line-height:2;
+
+    color:#e3e9ff;
+
+    font-size:1rem;
+
+}
+
+/* =========================
+FINAL
+========================= */
+
+.final{
+
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+
+}
+
+.final-box{
+
+    width:100%;
+
+    padding:90px 80px;
+
+    border-radius:45px;
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.03),
+    rgba(8,12,25,.8)
+    );
+
+    border:1px solid rgba(255,255,255,.05);
+
+    backdrop-filter:blur(24px);
+
+}
+
+.final h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(4rem,8vw,8rem);
+
+    font-weight:300;
+
+    line-height:.92;
+
+}
+
+.final-text{
+
+    margin-top:50px;
+
+    max-width:950px;
+
+}
+
+.final-text p{
+
+    line-height:2.15;
+
+    color:#c4cde8;
+
+    margin-bottom:28px;
+
+    font-size:1.05rem;
+
+}
+
+.last{
+
+    margin-top:90px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(2rem,4vw,4rem);
+
+    line-height:1.4;
+
+    max-width:1000px;
+
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media(max-width:950px){
+
+    .hero{
+        padding:20px;
+    }
+
+    .hero-box,
+    .glass,
+    .final-box{
+
+        padding:45px 30px;
+
+        border-radius:30px;
+
+    }
+
+    .section{
+        padding:90px 0;
+    }
+
+    .horror{
+        grid-template-columns:1fr;
+    }
+
+    .horror-image{
+        height:430px;
+    }
+
+    .quote{
+        left:30px;
+        right:30px;
+        bottom:30px;
+    }
+
+    .quote p{
+        font-size:1.2rem;
+    }
+
+    .hero h1{
+
+        font-size:clamp(4rem,16vw,6rem);
+
+        line-height:.95;
+
+    }
+
+    .hero p{
+
+        font-size:.95rem;
+
+        line-height:1.9;
+
+    }
+
+    .small{
+
+        letter-spacing:.35em;
+
+        font-size:.58rem;
+
+    }
+
+    .flip-card{
+        height:290px;
+    }
+
+    .front-content h3{
+        font-size:2.3rem;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="stars" id="stars"></div>
+
+<div class="shooting" id="shooting"></div>
+
+<div class="rain" id="rain"></div>
+
+<div class="fog"></div>
+
+<div class="noise"></div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-box">
+
+<div class="hero-glow"></div>
+
+<div class="small">
+FOR THE NIGHTS YOUR HEAD BECOMES TOO LOUD
+</div>
+
+<h1>
+Respira Um
+<br>
+Pouquinho.
+</h1>
+
+<p>
+Eu sei que tua cabeça pesa mais do que deveria.
+Mas existir nunca deveria doer tanto assim.
+</p>
+
+<div class="scroll">
+
+<div class="scroll-line"></div>
+
+<span>desce um pouquinho</span>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SILÊNCIO -->
+
+<section class="section">
+
+<div class="glass">
+
+<h2 class="title">
+Tua Dor
+</h2>
+
+<div class="text">
+
+<p>
+Sabe o que mais me doeu nisso tudo?
+</p>
+
+<p>
+Imaginar você realmente acreditando que as pessoas te enxergaram como ruim.
+</p>
+
+<p class="big">
+Porque honestamente?
+Não existe nada em ti que minha cabeça consiga olhar e chamar de monstruoso.
+</p>
+
+<p> 
+Moldar seu sofrer em alegria e cuidado me conduz, como mariposas chamadas para luz.
+</p>
+
+<p>
+Lembre-se de viver antes de tentar lidar com sua mente explodindo num mau momento. Eu queria muito que tu conseguisse se enxergar sem tanta crueldade.
+</p>
+
+</div>
+
+</div>  
+
+</section>
+
+<!-- HORROR -->
+
+<section class="section">
+
+<div class="horror">
+
+<div class="horror-image">
+
+<img src="terrorcapa.jpg">
+
+<div class="overlay"></div>
+
+<div class="quote">
+
+<p>
+Apesar de você adorar o terror,
+a única coisa que me assusta hoje em dia
+é perder a oportunidade de ver o seu melhor,
+que pra mim é tão precioso.
+</p>
+
+</div>
+
+</div>
+
+<div class="text">
+
+<p>
+Tua mente sempre me pareceu aquelas histórias estranhas que assustam e abraçam ao mesmo tempo.
+</p>
+
+<p>
+Corredores silenciosos.
+Chuva de madrugada.
+Luzes azuis atravessando quartos escuros.
+</p>
+
+<p class="big">
+E mesmo quando teu reflexo parece quebrado pra ti,
+eu continuo enxergando beleza até nas partes que você tenta esconder.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FLIPS -->
+
+<section class="section">
+
+<div style="text-align:center;margin-bottom:90px;">
+
+<div class="small">
+Lembretes
+</div>
+
+<h2 class="title">
+Ainda Existe
+<br>
+Coisa Bonita.
+</h2>
+
+</div>
+
+<div class="grid">
+
+<!-- GATOS -->
+
+<div class="flip-card">
+<div class="flip-inner">
+
+<div class="flip-front">
+
+<img src="Gatos.gif">
+
+<div class="shine"></div>
+
+<div class="front-content">
+
+<span>Toque</span>
+
+<h3>Gatos</h3>
+
+</div>
+
+</div>
+
+<div class="flip-back">
+
+<p>
+Gatos existindo como criaturas místicas observando o universo em silêncio enquanto a chuva cai lá fora.
+</p>
+
+</div>
+
+</div>
+</div>
+
+<!-- TERROR -->
+
+<div class="flip-card">
+<div class="flip-inner">
+
+<div class="flip-front">
+
+<img src="Terror.png">
+
+<div class="shine"></div>
+
+<div class="front-content">
+
+<span>Toque</span>
+
+<h3>Terror</h3>
+
+</div>
+
+</div>
+
+<div class="flip-back">
+
+<p>
+Filmes estranhos, corredores silenciosos e o conforto inexplicável do horror psicológico.
+</p>
+
+</div>
+
+</div>
+</div>
+
+<!-- STRAY -->
+
+<div class="flip-card">
+<div class="flip-inner">
+
+<div class="flip-front">
+
+<img src="Stray Kids.png">
+
+<div class="shine"></div>
+
+<div class="front-content">
+
+<span>Toque</span>
+
+<h3>Stray Kids</h3>
+
+</div>
+
+</div>
+
+<div class="flip-back">
+
+<p>
+Alguns sons fazem o cérebro respirar de novo.
+</p>
+
+</div>
+
+</div>
+</div>
+
+<!-- MÚSICA -->
+
+<div class="flip-card">
+<div class="flip-inner">
+
+<div class="flip-front">
+
+<img src="Música.png">
+
+<div class="shine"></div>
+
+<div class="front-content">
+
+<span>Toque</span>
+
+<h3>Música</h3>
+
+</div>
+
+</div>
+
+<div class="flip-back">
+
+<p>
+Tocar algo até esquecer completamente do tempo, do mundo e do peso das coisas.
+</p>
+
+</div>
+
+</div>
+</div>
+
+<!-- RIR -->
+
+<div class="flip-card">
+<div class="flip-inner">
+
+<div class="flip-front">
+
+<img src="Rir.png">
+
+<div class="shine"></div>
+
+<div class="front-content">
+
+<span>Toque</span>
+
+<h3>Rir</h3>
+
+</div>
+
+</div>
+
+<div class="flip-back">
+
+<p>
+Rir até perder completamente o ar e esquecer por alguns segundos o quanto tua cabeça pesa.
+</p>
+
+</div>
+
+</div>
+</div>
+
+<!-- CUTUCAR -->
+
+<div class="flip-card">
+<div class="flip-inner">
+
+<div class="flip-front">
+
+<img src="Cutucar.png">
+
+<div class="shine"></div>
+
+<div class="front-content">
+
+<span>Toque</span>
+
+<h3>Cutucar</h3>
+
+
+</div>
+
+</div>
+
+<div class="flip-back">
+
+<p>
+Implicar com quem valoriza porque teu carinho nunca soube existir quietinho.
+</p>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- SELF LOVE -->
+
+<section class="section">
+
+<div class="glass">
+
+<h2 class="title">
+Se Escolhe.
+</h2>
+
+<div class="text">
+
+<p>
+Tu se importa tanto com os outros, e é lindo.
+Mais do que deveria às vezes.
+</p>
+
+<p>
+E talvez seja exatamente por isso que certas coisas conseguem te machucar tão fundo.
+</p>
+
+<p class="big">
+Mas você merece se amar antes de tudo.
+Estou aqui pro que der e vier.
+</p>
+
+<p>
+Tua felicidade não deveria viver em último lugar.
+</p>
+
+<p>
+E sinceramente?
+Me destruiu ler você cogitando que os outros possam te enxergar de maneira feia.
+</p>
+
+<p>
+Porque teu inteiro sempre foi e será absurdamente precioso pra mim.
+</p>
+
+<p class="big">
+Até as partes cansadas.
+Até as erráticas.
+Até as quebradas.
+Nenhuma delas conseguiu fazer teu existir parecer menos extraordinário.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="section final">
+
+<div class="final-box">
+
+<div class="small">
+Descanso
+</div>
+
+<h2>
+Você Não Precisa
+<br>
+Lutar O Tempo Inteiro.
+</h2>
+
+<div class="final-text">
+
+<p>
+Quando tua cabeça começar a pesar demais,
+lembra do tanto de coisa bonita que ainda existe esperando tua presença.
+</p>
+
+<p>
+Dos sons.
+Das histórias.
+Dos gatos.
+Das músicas altas.
+Das pessoas que respiram mais tranquilas quando você tá perto.
+</p>
+
+<p class="big">
+E principalmente:
+tenta se olhar com o mesmo carinho que você entrega pros outros.
+</p>
+
+</div>
+
+<div class="last">
+
+“Eu só queria que você conseguisse se enxergar,
+nem que fosse por alguns segundos,
+do jeito absurdamente bonito que eu te enxergo.”
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+/* RAIN */
+
+const rain = document.getElementById('rain');
+
+for(let i = 0; i < 250; i++){
+
+    const drop = document.createElement('div');
+
+    drop.classList.add('drop');
+
+    drop.style.left =
+    Math.random() * 100 + '%';
+
+    drop.style.height =
+    (10 + Math.random() * 30) + 'px';
+
+    drop.style.top =
+    (-100 - Math.random() * 1000) + 'px';
+
+    drop.style.animationDuration =
+    (0.6 + Math.random() * 0.8) + 's';
+
+    drop.style.opacity =
+    Math.random() * .35;
+
+    rain.appendChild(drop);
+
+}
+
+/* STARS */
+
+const stars = document.getElementById('stars');
+
+for(let i = 0; i < 120; i++){
+
+    const star = document.createElement('div');
+
+    star.classList.add('star');
+
+    const size =
+    Math.random() * 3;
+
+    star.style.width =
+    size + 'px';
+
+    star.style.height =
+    size + 'px';
+
+    star.style.left =
+    Math.random() * 100 + '%';
+
+    star.style.top =
+    Math.random() * 100 + '%';
+
+    star.style.animationDuration =
+    (2 + Math.random() * 5) + 's';
+
+    stars.appendChild(star);
+
+}
+
+/* SHOOTING STARS */
+
+const shooting =
+document.getElementById('shooting');
+
+for(let i = 0; i < 6; i++){
+
+    const shoot =
+    document.createElement('div');
+
+    shoot.classList.add('shoot');
+
+    shoot.style.top =
+    Math.random() * 40 + '%';
+
+    shoot.style.left =
+    (-300 - Math.random() * 500) + 'px';
+
+    shoot.style.animationDelay =
+    (Math.random() * 10) + 's';
+
+    shoot.style.animationDuration =
+    (4 + Math.random() * 6) + 's';
+
+    shooting.appendChild(shoot);
+
+}
+
+</script>
+
+</body>
+</html>
